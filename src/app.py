@@ -78,7 +78,7 @@ async def info(settings: Settings = Depends(get_settings)):
 ########### Add Flag guarded Features here ###########
 
 if YOUTUBE_TRANSCRIBER_ENABLED:
-    from routers.yttRouter import *
+    from routers.ytt_router import *
     app.include_router(yttRouter,
                        prefix="/ytt",
                        tags=["ytt"],

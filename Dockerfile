@@ -13,4 +13,4 @@ RUN apt-get update && \
 ENV PORT=8080
 
 # run FastAPI app using gunicorn
-CMD gunicorn main:app --workers 4 --worker-class uvicorn.workers.UvicornWorker
+CMD gunicorn app:app --workers 4 --worker-class uvicorn.workers.UvicornWorker

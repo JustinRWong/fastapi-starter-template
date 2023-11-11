@@ -1,7 +1,7 @@
 [tool.poetry]
-name = "fastapi-starter-template"
+name = "service"
 version = "0.2.0"
-description = "Sample FastAPI"
+description = "Sample FastAPI - fastapi-starter-template"
 authors = ["neonjustin <justin@joinneon.com>"]
 readme = "README.md"
 

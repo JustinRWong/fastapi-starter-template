@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from service.api.middleware.request_id import RequestIDMiddleware
 from service.api.models.http_response_models import Response
 from service.api.routers.info_router import info_router
-from service.api.routers.router_utils import get_token_headers
+from service.api.utils.router_utils import get_token_headers
 # app_setup loads dotenv variables already.
 from service.app_setup import get_settings
 from service.feature_flags import GLOBAL_SETTINGS

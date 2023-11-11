@@ -9,6 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from service.api.middleware.request_id import RequestIDMiddleware
 from service.api.models.http_response_models import Response
 from service.api.routers.info_router import info_router
+from service.api.routers.whoami_router import whoami_router
 from service.api.utils.router_utils import get_token_headers
 # app_setup loads dotenv variables already.
 from service.app_setup import get_settings
@@ -24,6 +25,10 @@ METADATA_TAGS = [
         "name": "info",
         "description": "Info about settings. Fetch this endpoint to verify settings configuration.",
     },
+    {
+        "name": "Who Am I",
+        "description": "Makes GET request to curlmyip.org to demonstrate using httpx with full e2e flow with testing in fastapi."
+    }
 ]
 
 app = FastAPI(
@@ -93,5 +98,10 @@ if GLOBAL_SETTINGS.info_router_enabled:
                        tags=["info"],
                        dependencies=[Depends(get_settings), Depends(get_token_headers)],
                        responses={404: {"description": "Not found"}})
-
+if GLOBAL_SETTINGS.whoami_router_enabled:
+    app.include_router(whoami_router,
+                    prefix='/whoami',
+                    tags=["Who Am I"],
+                    dependencies=[Depends(get_settings), Depends(get_token_headers)],
+                    responses={404: {"description": "Not found"}})
 ########### End of Flag Guarded Features    ###########

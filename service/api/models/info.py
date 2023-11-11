@@ -1,3 +1,6 @@
+"""
+This module contains the Info class, which represents information about the application.
+"""
 from pydantic import BaseModel, ConfigDict
 
 from service.settings import Settings

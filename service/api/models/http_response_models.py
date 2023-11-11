@@ -7,6 +7,7 @@ from typing import Union
 from pydantic import BaseModel, ConfigDict
 
 from service.api.models.info import Info
+from service.api.models.whoami import Whoami
 
 
 class Response(BaseModel):
@@ -37,3 +38,9 @@ class InfoResponse(Response):
     Represents an HTTP response containing information.
     """
     content: Info
+
+class WhoamiResponse(Response):
+    """
+    Represents an HTTP response containing Whoami information.
+    """
+    content: Whoami

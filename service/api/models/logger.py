@@ -1,7 +1,6 @@
 """
 This module provides a wrapper class for logging and includes various logging functionalities.
 """
-import json
 import logging
 import os
 import sys
@@ -15,12 +14,6 @@ from fastapi import Request
 
 from service.feature_flags import (LOG_DEBUG, LOG_ERROR, LOG_WARN,
                                    SLACK_WEBHOOK_ENDPOINT)
-
-# def stringify_dict(d: dict) -> str:
-#     """
-#     Stringifies dictionary into a string for printing
-#     """
-#     return json.dumps(d, indent=4, sort_keys=True)
 
 
 @contextmanager

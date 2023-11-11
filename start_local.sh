@@ -1,2 +1,2 @@
-cd src
-uvicorn app:app --reload --port 8080
+#cd service
+uvicorn service.app:app --reload --port 8080
